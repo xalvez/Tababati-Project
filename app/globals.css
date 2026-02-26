@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: var(--font-tajawal), cairo, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .shadow-small {
+    box-shadow: var(--shadow-small);
+  }
+  .shadow-medium {
+    box-shadow: var(--shadow-medium);
+  }
+  .shadow-large {
+    box-shadow: var(--shadow-large);
+  }
+}
+
+@layer base {
+  :root {
+    --background: oklch(0.985 0 0);
+    --foreground: oklch(0.25 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.25 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.25 0 0);
+    --primary: oklch(0.6168 0.1033 185.62);
+    --primary-foreground: oklch(1 0 0);
+    --secondary: oklch(0.96 0.01 170);
+    --secondary-foreground: oklch(0.25 0 0);
+    --muted: oklch(0.96 0 0);
+    --muted-foreground: oklch(0.55 0 0);
+    --accent: oklch(0.96 0.01 170);
+    --accent-foreground: oklch(0.25 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(61.06% 0.22989 25.65);
+    --border: oklch(0.92 0 0);
+    --input: oklch(0.92 0 0);
+    --ring: oklch(0.58 0.14 170);
+    --chart-1: #ff4f79;
+    --chart-2: #1a998e;
+    --chart-3: blue;
+    --chart-4: #bc05af80;
+    --chart-5: oklch(0.769 0.188 70.08);
+    --radius: 0.625rem;
+    --sidebar: oklch(1 0 0);
+    --sidebar-foreground: oklch(0 0 0 / 50%);
+    --sidebar-primary: oklch(0.58 0.14 170);
+    --sidebar-primary-foreground: oklch(1 0 0);
+    --sidebar-accent: oklch(0.96 0.01 170);
+    --sidebar-accent-foreground: oklch(0.25 0 0);
+    --sidebar-border: oklch(0.94 0 0);
+    --sidebar-ring: oklch(0.58 0.14 170);
+
+    --gradient-primary: #1a998e26;
+    --gradient-secondary: #1a998e05;
+
+    /* Subtle shadow for small elements */
+    --shadow-small:
+      0 2px 4px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(20, 129, 142, 0.1);
+
+    /* Standard card shadow */
+    --shadow-medium:
+      0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+    /* Large shadow for prominent sections or modals */
+    --shadow-large:
+      0 20px 25px -5px rgba(0, 0, 0, 0.1),
+      0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  .shadow-custom {
+    box-shadow: var(--my-custom-shadow);
+  }
+
+  .dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.145 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.145 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.985 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.396 0.141 25.723);
+    --destructive-foreground: oklch(0.637 0.237 25.331);
+    --border: oklch(0.269 0 0);
+    --input: oklch(0.269 0 0);
+    --ring: oklch(0.439 0 0);
+    --chart-1: oklch(0.488 0.243 264.376);
+    --chart-2: oklch(0.696 0.17 162.48);
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(0.269 0 0);
+    --sidebar-ring: oklch(0.439 0 0);
+  }
+}
+
+/* حل مشكلة اهتزاز الفورم عند فتح القوائم المنسدلة */
+@layer base {
+  body {
+    /* منع المكتبة من إضافة padding-right برمجياً */
+    padding-right: 0px !important;
+
+    /* منع المكتبة من إضافة margin-right برمجياً */
+    margin-right: 0px !important;
+
+    /* التأكد من عدم وجود إزاحة أفقية */
+    overflow-x: hidden !important;
+  }
+
+  /* تأكيد إضافي لمنع التأثير على العناصر الثابتة (Fixed) */
+  .fixed {
+    right: 0 !important;
+  }
+}
+
+/* حل خاص بمتصفحات الموبايل (Safari/Chrome Mobile) */
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
