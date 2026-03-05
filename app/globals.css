@@ -60,19 +60,10 @@ body {
     --gradient-primary: #1a998e26;
     --gradient-secondary: #1a998e05;
 
-    /* Subtle shadow for small elements */
-    --shadow-small:
-      0 2px 4px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(20, 129, 142, 0.1);
+    --calendar-header-color-inactive: #EBEFF2;
+    --calendar-header-color-active : #EBEFF299;
 
-    /* Standard card shadow */
-    --shadow-medium:
-      0 10px 15px -3px rgba(0, 0, 0, 0.1),
-      0 4px 6px -2px rgba(0, 0, 0, 0.05);
-
-    /* Large shadow for prominent sections or modals */
-    --shadow-large:
-      0 20px 25px -5px rgba(0, 0, 0, 0.1),
-      0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --active-column-calendar: #EFF6FF;
   }
 
   .shadow-custom {

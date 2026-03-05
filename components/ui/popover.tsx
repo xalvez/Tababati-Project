@@ -1,25 +1,41 @@
 "use client"
 
 import * as React from "react"
+import * as PopoverPrimitive from "@radix-ui/react-popover"
+import { cn } from "@/lib/utils" // optional: utility for className merging
 
-interface PopoverProps {
-  children: React.ReactNode
-  open?: boolean
-  onOpenChange?: (open: boolean) => void
-}
+/* -------------------------------------------------------------------------------------------------
+  Popover Root
+------------------------------------------------------------------------------------------------- */
+const Popover = PopoverPrimitive.Root
 
-export function Popover({ children }: PopoverProps) {
-  return <div className="relative">{children}</div>
-}
+/* -------------------------------------------------------------------------------------------------
+  Popover Trigger
+------------------------------------------------------------------------------------------------- */
+const PopoverTrigger = PopoverPrimitive.Trigger
 
-export function PopoverTrigger({ children }: { children: React.ReactNode }) {
-  return <div>{children}</div>
-}
-
-export function PopoverContent({ children }: { children: React.ReactNode }) {
+/* -------------------------------------------------------------------------------------------------
+  Popover Content
+------------------------------------------------------------------------------------------------- */
+const PopoverContent = React.forwardRef<
+  React.ElementRef<typeof PopoverPrimitive.Content>,
+  React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content> & { className?: string }
+>(({ className, align = "start", sideOffset = 4, ...props }, ref) => {
   return (
-    <div className="absolute z-50 mt-2 p-4 bg-white border rounded shadow-lg">
-      {children}
-    </div>
+    <PopoverPrimitive.Portal>
+      <PopoverPrimitive.Content
+        ref={ref}
+        align={align}
+        sideOffset={sideOffset}
+        className={cn(
+          "z-50 w-64 rounded-md border bg-white p-4 shadow-lg animate-in fade-in-80",
+          className
+        )}
+        {...props}
+      />
+    </PopoverPrimitive.Portal>
   )
-}
+})
+PopoverContent.displayName = PopoverPrimitive.Content.displayName
+
+export { Popover, PopoverTrigger, PopoverContent }

@@ -4,9 +4,9 @@ import { ChartPieDonut } from "@/components/dashboard/HomePage/ChartPieDonut";
 import { ChartAreaInteractive } from "@/components/dashboard/HomePage/ChartAreaInteractive";
 import { CalendarAppointmentsCard } from "@/components/dashboard/HomePage/CalendarAppointmentsCard";
 import { LatestPaatientsTable } from "@/components/dashboard/HomePage/LatestPaatientsTable";
-import { StatsCards } from "@/components/dashboard/HomePage/statistics";
+import StatsCards from "@/components/dashboard/HomePage/statistics";
 import { RadialStackedChart } from "@/components/dashboard/HomePage/RadialStackedChart";
-
+import { Users, DollarSign } from "lucide-react";
 export default function StandaloneDashboard() {
   return (
     /* CHANGE 1: Removed min-h-screen and overflow-x-hidden. 
@@ -28,7 +28,14 @@ export default function StandaloneDashboard() {
          */}
         <div className="order-1 lg:order-2 lg:col-span-8 xl:col-span-9 space-y-6 w-full">
           <div className="w-full">
-            <StatsCards />
+            <StatsCards
+              title="Total Users"
+              value={12840}
+              icon={Users}
+              gradient="from-blue-500 to-cyan-400"
+              trend={true}
+              trendValue={12}
+            />
           </div>
 
           {/* Charts Grid */}
@@ -41,7 +48,6 @@ export default function StandaloneDashboard() {
             <div className="xl:col-span-1 2xl:col-span-1 w-full space-y-6">
               <ChartPieDonut />
               {/* Removed negative margin which can break responsiveness on large screens */}
-              <RadialStackedChart />
             </div>
           </div>
         </div>

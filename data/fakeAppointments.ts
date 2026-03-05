@@ -1,94 +1,51 @@
-import { Appointment } from "@/components/appointments/AppointmentSlot"
+import { CalendarSlot, SlotStatus, PlaceType } from "@/lib/Appointments/calendar/calendarTypes";
 
-export const fakeAppointments: Appointment[] = [
-  {
-    id: "1",
-    patientName: "أحمد علي",
-    patientMobile: "0501234567",
-    status: "مكتمل",
-    time: "09:00",
-    place: "مستشفى",
-    date: new Date(2026, 1, 22), // Saturday
-  },
-  {
-    id: "2",
-    patientName: "سارة محمد",
-    patientMobile: "0509876543",
-    status: "لم_يحضر",
-    time: "10:30",
-    place: "عيادة",
-    date: new Date(2026, 1, 23), // Sunday
-  },
-  {
-    id: "3",
-    patientName: "خالد عبدالله",
-    patientMobile: "0505554444",
-    status: "محجوز",
-    time: "11:00",
-    place: "مركز",
-    date: new Date(2026, 1, 24), // Monday
-  },
-  {
-    id: "4",
-    patientName: "ليلى سعيد",
-    patientMobile: "0506667777",
-    status: "مجمد",
-    time: "12:30",
-    place: "مستشفى",
-    date: new Date(2026, 1, 25), // Tuesday
-  },
-  {
-    id: "5",
-    patientName: "محمد حسن",
-    patientMobile: "0508889999",
-    status: "محذوف",
-    time: "14:00",
-    place: "عيادة",
-    date: new Date(2026, 1, 26), // Wednesday
-  },
-  {
-    id: "6",
-    patientName: "نور فهد",
-    patientMobile: "0501112222",
-    status: "محذوف",
-    time: "15:30",
-    place: "مركز",
-    date: new Date(2026, 1, 27), // Thursday
-  },
-  {
-    id: "7",
-    patientName: "ريان إبراهيم",
-    patientMobile: "0503334444",
-    status: "مكتمل",
-    time: "08:30",
-    place: "مستشفى",
-    date: new Date(2026, 1, 28), // Friday
-  },
-  {
-    id: "8",
-    patientName: "سلمى علي",
-    patientMobile: "0507778888",
-    status: "لم_يحضر",
-    time: "13:00",
-    place: "عيادة",
-    date: new Date(2026, 1, 22), // Saturday
-  },
-  {
-    id: "9",
-    patientName: "علي سعيد",
-    patientMobile: "0509990000",
-    status: "محجوز",
-    time: "16:00",
-    place: "مركز",
-    date: new Date(2026, 1, 23), // Sunday
-  },
-  {
-    id: "10",
-    patientName: "مريم خالد",
-    patientMobile: "0504445555",
-    status: "مجمد",
-    time: "17:30",
-    place: "مستشفى",
-    date: new Date(2026, 1, 24), // Monday
-  },
-]
+const names = ["Ali", "Sara", "Omar", "Lina", "Khaled", "Ahmad", "Maya", "Yousef", "Salma", "Tariq", "Rana", "Hadi", "Noor", "Adam", "Farah", "Layla", "Samir", "Nour", "Kareem", "Zain", "Dana", "Rami", "Sami", "Nadine", "Hassan", "Yara", "Fadi", "Rita", "Ibrahim", "Mahmoud", "Alaa", "Jana", "Rayan", "Karim", "Ola", "Huda", "Sam", "Ziad", "Tala"];
+const statuses: SlotStatus[] = ["reserved", "completed", "didNotCome", "freeze"];
+const places: PlaceType[] = ["clinic", "hospital", "center"];
+const times = ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"];
+
+/**
+ * Generates an array of date strings (YYYY-MM-DD) for a specific month
+ */
+function getDaysInMonth(year: number, month: number) {
+  const date = new Date(year, month, 1);
+  const days = [];
+  while (date.getMonth() === month) {
+    days.push(new Date(date).toISOString().split('T')[0]);
+    date.setDate(date.getDate() + 1);
+  }
+  return days;
+}
+
+function getRandom<T>(arr: T[]) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+export const generateFakeMonthData = (): CalendarSlot[] => {
+  // Generate all days for March 2026 (Month 2 because 0-indexed)
+  const marchDays = getDaysInMonth(2026, 2); 
+  const allSlots: CalendarSlot[] = [];
+
+  let idCounter = 1;
+
+  marchDays.forEach((day) => {
+    times.forEach((time) => {
+      // 70% chance to have an appointment in this slot so the calendar isn't 100% full
+      if (Math.random() > 0.3) {
+        allSlots.push({
+          id: (idCounter++).toString(),
+          day,
+          time,
+          patientName: getRandom(names),
+          status: getRandom(statuses),
+          place: getRandom(places),
+        });
+      }
+    });
+  });
+
+  return allSlots;
+};
+
+export const fakeAppointments = generateFakeMonthData();

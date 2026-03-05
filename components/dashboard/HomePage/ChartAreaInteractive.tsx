@@ -76,24 +76,12 @@ export function ChartAreaInteractive() {
 
   return (
     /* Added h-full to Card to allow it to stretch if the parent container grows */
-    <Card className="pt-0 rounded-[10px] bg-white shadow-midium h-full flex flex-col">
-      <CardHeader className="flex flex-col items-start gap-2 space-y-0 border-b py-4 sm:flex-row">
-        <div className="grid flex-1 gap-1">
-          <CardTitle className="text-lg font-black text-slate-800">إحصائيات المواعيد للأسبوع الحالي</CardTitle>
-          <CardDescription className="text-xs font-bold text-slate-500">
-            يعرض هذا المخطط المواعيد المكتملة والمُلغاة خلال الأيام السبعة الماضية لتحليل الأداء الأسبوعي.
-          </CardDescription> 
-        </div>
-      </CardHeader>
+    <Card className="pt-0 rounded-[10px] bg-white shadow-midium h-full flex flex-col xl:h-[400px]">
+
       <CardContent className="px-2 pt-4 sm:px-6 sm:pt-6 flex-1">
         <ChartContainer
           config={chartConfig}
-          /* CHANGE: 
-             - h-[300px] for mobile
-             - h-[400px] for laptops (lg)
-             - h-[500px] for 24-inch monitors (2xl)
-          */
-          className="aspect-auto h-[300px] lg:h-[400px] 2xl:h-[350px] w-full"
+          className="aspect-auto h-[250px] lg:h-[250px] 2xl:h-[350px] w-full"
         >
           <AreaChart data={filteredData}>
             <defs>

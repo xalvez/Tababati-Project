@@ -41,15 +41,11 @@ const chartConfig = {
 
 export function ChartPieDonut() {
   return (
-    <Card className="flex flex-col shadow-midium rounded-[10px] bg-white">
-      {/* <CardHeader className="items-center pb-0">
-        <CardTitle>Pie Chart - Donut</CardTitle>
-        <CardDescription>January - June 2024</CardDescription>
-      </CardHeader> */}
-      <CardContent className="flex-1 pb-0">
+    <Card className="flex flex-col shadow-midium rounded-[10px] bg-white 2xl:h-[400px]">
+      <CardContent className="flex-1 p-10">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square w-full h-[200px] lg:h-[220px] 2xl:h-[230px]"
+          className="mx-auto aspect-square w-full h-[150px] lg:h-[190px] 2xl:h-[290px]"
         >
           <PieChart>
             <ChartTooltip
@@ -57,16 +53,12 @@ export function ChartPieDonut() {
               content={<ChartTooltipContent hideLabel />}
             />
             <Pie
-data={chartData}
-  dataKey="visitors"
-  nameKey="browser"
-  /* Change this value to adjust thickness:
-     - "80%" will make the circle very thin.
-     - "40%" will make the circle very thick.
-  */
-  innerRadius="70%" 
-  outerRadius="100%" // Keeps the outer edge at the container limit
-  strokeWidth={5}
+              data={chartData}
+              dataKey="visitors"
+              nameKey="browser"
+              innerRadius="70%"
+              outerRadius="100%" // Keeps the outer edge at the container limit
+              strokeWidth={2}
             />
           </PieChart>
         </ChartContainer>
