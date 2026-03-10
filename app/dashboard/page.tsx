@@ -13,8 +13,7 @@ export default function StandaloneDashboard() {
   return (
     /* CHANGE 1: Removed min-h-screen and overflow-x-hidden. 
        Changed p-4 to p-0 because your Layout already has padding. 
-    */
-   
+    */ 
     <div className="w-full space-y-6 mt-12 " dir="rtl">
       {/* Main Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-streatch">
