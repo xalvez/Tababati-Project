@@ -9,118 +9,88 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
+  DialogFooter,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectTrigger,
-  SelectContent,
-  SelectItem,
-  SelectValue,
-} from "@/components/ui/select";
+import { Plus, Snowflake } from "lucide-react";
 
 type Props = {
   slot: CalendarSlot;
-  onAddAppointment: (
-    id: string,
-    name: string,
-    phone: string,
-    place: PlaceType
-  ) => void;
+  onAddAppointment: (id: string, name: string, phone: string, place: PlaceType) => void;
   onFreeze: (id: string) => void;
+  closePopover: () => void; 
 };
 
-export default function SlotMenu({ slot, onAddAppointment, onFreeze }: Props) {
+export default function SlotMenu({ slot, onAddAppointment, onFreeze, closePopover }: Props) {
   const [openDialog, setOpenDialog] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [place, setPlace] = useState<PlaceType | "">("");
 
-  const handleAdd = () => {
-    if (!name || !phone || !place) return;
+  const handleAddAppointment = () => {
+    setOpenDialog(true);
+    closePopover(); // Closes the menu popover so the dialog can take center stage
+  };
 
-    onAddAppointment(slot.id, name, phone, place);
-
-    setName("");
-    setPhone("");
-    setPlace("");
-    setOpenDialog(false);
+  const handleFreeze = () => {
+    onFreeze(slot.id);
+    closePopover();
   };
 
   return (
-    <div className="flex flex-col gap-3">
-      {/* Action Buttons */}
+    <div className="flex flex-col gap-2 p-2">
+      {/* Trigger for the Dialog Popup */}
       <Button
-        size="sm"
-        className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-lg"
-        onClick={() => setOpenDialog(true)}
+        onClick={handleAddAppointment}
+        className="w-full gap-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-sm"
       >
-        + Add Appointment
+        <Plus className="w-4 h-4" /> Add Appointment
       </Button>
 
       <Button
-        size="sm"
-        className="w-full border border-gray-300 hover:bg-gray-100 text-black rounded-lg"
-        onClick={() => onFreeze(slot.id)}
+        variant="outline"
+        onClick={handleFreeze}
+        className="w-full gap-2 border-slate-200 hover:bg-slate-50 text-slate-600 rounded-xl"
       >
-        ❄ Freeze Slot
+        <Snowflake className="w-4 h-4 text-slate-400" /> Freeze Slot
       </Button>
 
-      {/* Centered Add Appointment Dialog */}
+      {/* The Dialog Popup */}
       <Dialog open={openDialog} onOpenChange={setOpenDialog}>
-        <DialogContent className="sm:max-w-md w-full mx-auto mt-0 top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 fixed rounded-2xl shadow-xl bg-white p-6 flex flex-col gap-4">
-          <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-gray-800 text-center">
-              Add Appointment
-            </DialogTitle>
-            <DialogDescription className="text-gray-500 text-sm text-center mt-1">
-              Fill in patient information for this time slot.
-            </DialogDescription>
-          </DialogHeader>
+        <DialogContent className="sm:max-w-md border-none shadow-2xl rounded-2xl p-0 overflow-hidden">
+          <div className="h-1.5 bg-indigo-600 w-full" />
+          <div className="p-6">
+            <DialogHeader className="mb-4">
+              <DialogTitle className="text-xl font-bold">New Appointment</DialogTitle>
+              <DialogDescription>Assign a patient to this time slot.</DialogDescription>
+            </DialogHeader>
 
-          <div className="space-y-4 mt-4">
-            {/* Day & Time */}
-            <div className="flex justify-between text-sm text-gray-600">
-              <div>📅 {slot.day}</div>
-              <div>⏰ {slot.time}</div>
+            <div className="space-y-4">
+              <Input
+                placeholder="Patient Name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="rounded-xl"
+              />
+              <Input
+                placeholder="Phone Number"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                className="rounded-xl"
+              />
             </div>
 
-            {/* Patient Name */}
-            <Input
-              placeholder="Patient Name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="rounded-lg border-gray-300 focus:ring-1 focus:ring-blue-400"
-            />
-
-            {/* Patient Phone */}
-            <Input
-              placeholder="Patient Phone"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              className="rounded-lg border-gray-300 focus:ring-1 focus:ring-blue-400"
-            />
-
-            {/* Place Select */}
-            <Select value={place} onValueChange={(value) => setPlace(value as PlaceType)}>
-              <SelectTrigger className="rounded-lg border-gray-300 focus:ring-1 focus:ring-blue-400">
-                <SelectValue placeholder="Select Place" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="clinic">Clinic</SelectItem>
-                <SelectItem value="hospital">Hospital</SelectItem>
-                <SelectItem value="center">Center</SelectItem>
-              </SelectContent>
-            </Select>
-
-            {/* Save Button */}
-            <Button
-              className="w-full bg-green-600 hover:bg-green-700 text-white mt-2 rounded-lg"
-              disabled={!name || !phone || !place}
-              onClick={handleAdd}
-            >
-              Save Appointment
-            </Button>
+            <DialogFooter className="mt-6">
+              <Button
+                className="w-full py-6 bg-indigo-600 rounded-xl"
+                onClick={() => {
+                  onAddAppointment(slot.id, name, phone, place as PlaceType);
+                  setOpenDialog(false); // Closes the dialog after confirmation
+                }}
+              >
+                Confirm
+              </Button>
+            </DialogFooter>
           </div>
         </DialogContent>
       </Dialog>

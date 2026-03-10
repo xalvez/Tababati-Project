@@ -89,6 +89,7 @@ export default function DayColumn({
         const slot = filteredSlots.find((s) => s.time === time);
 
         // Empty cell
+        // Updated code in DayColumn.tsx
         if (!slot) {
           const emptySlot: CalendarSlot = {
             id: `${day.name}-${time}`,
@@ -103,7 +104,8 @@ export default function DayColumn({
               slot={emptySlot}
               onAddAppointment={onAddAppointment}
               onFreeze={onFreeze}
-              onStatusChange={() => {}}
+              // CHANGE THIS:
+              onStatusChange={onStatusChange}
             />
           );
         }

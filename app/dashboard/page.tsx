@@ -1,17 +1,19 @@
 "use client";
 import React from "react";
+import { useState, useEffect } from "react";
 import { ChartPieDonut } from "@/components/dashboard/HomePage/ChartPieDonut";
 import { ChartAreaInteractive } from "@/components/dashboard/HomePage/ChartAreaInteractive";
 import { CalendarAppointmentsCard } from "@/components/dashboard/HomePage/CalendarAppointmentsCard";
 import { LatestPaatientsTable } from "@/components/dashboard/HomePage/LatestPaatientsTable";
 import StatsCards from "@/components/dashboard/HomePage/statistics";
-import { RadialStackedChart } from "@/components/dashboard/HomePage/RadialStackedChart";
 import { Users, DollarSign } from "lucide-react";
+
 export default function StandaloneDashboard() {
+  const [token, setToken] = useState<string | null>(null);
   return (
     /* CHANGE 1: Removed min-h-screen and overflow-x-hidden. 
        Changed p-4 to p-0 because your Layout already has padding. 
-    */
+    */ 
     <div className="w-full space-y-6 mt-12 " dir="rtl">
       {/* Main Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-streatch">
@@ -28,14 +30,7 @@ export default function StandaloneDashboard() {
          */}
         <div className="order-1 lg:order-2 lg:col-span-8 xl:col-span-9 space-y-6 w-full">
           <div className="w-full">
-            <StatsCards
-              title="Total Users"
-              value={12840}
-              icon={Users}
-              gradient="from-blue-500 to-cyan-400"
-              trend={true}
-              trendValue={12}
-            />
+            <StatsCards />
           </div>
 
           {/* Charts Grid */}
@@ -46,8 +41,7 @@ export default function StandaloneDashboard() {
               <ChartAreaInteractive />
             </div>
             <div className="xl:col-span-1 2xl:col-span-1 w-full space-y-6">
-              <ChartPieDonut />
-              {/* Removed negative margin which can break responsiveness on large screens */}
+              <ChartPieDonut token={token} />
             </div>
           </div>
         </div>

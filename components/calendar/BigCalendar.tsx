@@ -85,13 +85,15 @@ export default function BigCalendar() {
     );
   };
 
-  const onFreeze = (id: string) => {
-    setSlots((prev) =>
-      prev.map((slot) =>
-        slot.id === id ? { ...slot, status: "freeze" } : slot,
-      ),
-    );
-  };
+ 
+// Ensure this function is correctly passed down to children
+const onFreeze = (id: string) => {
+  setSlots((prev) =>
+    prev.map((slot) =>
+      slot.id === id ? { ...slot, status: "freeze" } : slot,
+    ),
+  );
+};
 
   const handleBadgeChange = (status: SlotStatus | SlotStatus[] | "All") => {
     if (status === "All") {
@@ -267,9 +269,7 @@ export default function BigCalendar() {
 
   return (
     <div className="w-full min-h-screen bg-white rounded-xl shadow-md flex flex-col mt-10">
-      <div>
-        <DialogDemo />
-      </div>
+
 
       {/* holyday/filter hospital/clinic/center */}
       <div className="m-4 flex flex-col md:flex-row items-center justify-between gap-4">

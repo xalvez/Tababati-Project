@@ -1,29 +1,26 @@
 "use client";
 
+import { useState } from "react";
+import { Lock, Unlock } from "lucide-react";
 import {
   CalendarSlot,
   PlaceType,
 } from "@/lib/Appointments/calendar/calendarTypes";
-
+import { statusColors } from "@/lib/Appointments/calendar/statusColors";
 import {
   Popover,
   PopoverTrigger,
   PopoverContent,
 } from "@/components/ui/popover";
-
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-
+import { Button } from "@/components/ui/button";
 import SlotMenu from "./SlotMenu";
 import AppointmentDetails from "./AppointmentDetails";
-
-import { statusColors } from "@/lib/Appointments/calendar/statusColors";
-
-import { useState } from "react";
 
 type Props = {
   slot: CalendarSlot;
@@ -44,69 +41,88 @@ export default function AppointmentSlot({
   onStatusChange,
 }: Props) {
   const [openDetails, setOpenDetails] = useState(false);
+  const [popoverOpen, setPopoverOpen] = useState(false); // State to control Popover
 
+  const isFrozen = slot.status === "freeze";
   const isEmpty = slot.status === "empty";
-
   const bg = statusColors[slot.status] || "#f3f4f6";
 
+  // 1. Render Frozen State
+  if (isFrozen) {
+    return (
+      <div
+        className="h-20 border-b flex items-center justify-center transition-all duration-300 bg-gray-100"
+        style={{
+          background: `repeating-linear-gradient(90deg, #f8fafc, #f8fafc 12px, #f1f5f9 12px, #f1f5f9 13px)`,
+        }}
+      >
+        <Lock className="w-4 h-4 text-slate-300" />
+      </div>
+    );
+  }
+
+  // 2. Render Empty or Booked State
   return (
     <>
       {isEmpty ? (
-        <Popover>
+        <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
           <PopoverTrigger asChild>
-            <div className="h-20 border-b cursor-pointer hover:bg-blue-50 transition group flex items-center justify-center">
-              <span className="opacity-0 group-hover:opacity-60 text-sm">
-                + Add
+            <div className="h-20 border-b cursor-pointer hover:bg-blue-50/50 transition-colors group flex items-center justify-center relative">
+              <span className="opacity-0 group-hover:opacity-40 text-xs font-medium transition-opacity">
+                + ADD
               </span>
             </div>
           </PopoverTrigger>
-
-          <PopoverContent className="w-48">
+          <PopoverContent className="w-56 p-2 rounded-2xl shadow-2xl border-none">
             <SlotMenu
               slot={slot}
               onAddAppointment={onAddAppointment}
               onFreeze={onFreeze}
+         
+              closePopover={() => setPopoverOpen(false)} // Add this line
             />
           </PopoverContent>
         </Popover>
       ) : (
         <div
           onClick={() => setOpenDetails(true)}
-          className="h-20 border-b px-3 py-2 cursor-pointer transition-all duration-200 hover:shadow-sm hover:scale-[1.01]"
-          style={{
-            background: `${bg}25`,
-            borderLeft: `5px solid ${bg}`,
-            borderRadius: "5px 0 0px 5px",  
-            borderColor: bg,  
-          }}
+          className="h-20 border-b px-3 py-2 cursor-pointer bg-white"
+          style={{ borderLeft: `4px solid ${bg}` }}
         >
           <div className="flex flex-col h-full justify-between">
-            {/* time */}
-            <div className="text-xs font-semibold text-gray-700">
-              {slot.time}
+            <div className="flex justify-between items-start">
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                {slot.time}
+              </span>
+              <div
+                className="w-2 h-2 rounded-full"
+                style={{ backgroundColor: bg }}
+              />
             </div>
-
-            {/* patient info */}
             <div className="flex flex-col leading-tight">
-              <span className="text-sm font-medium text-gray-900 truncate">
+              <span className="text-sm font-semibold text-slate-900 truncate">
                 {slot.patientName}
               </span>
-
-              <span className="text-xs text-gray-600">{slot.place}</span>
+              <span className="text-[11px] font-medium text-slate-500 uppercase">
+                {slot.place}
+              </span>
             </div>
           </div>
         </div>
       )}
 
       {/* DETAILS DIALOG */}
-
       <Dialog open={openDetails} onOpenChange={setOpenDetails}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Appointment Details</DialogTitle>
-          </DialogHeader>
-
-          <AppointmentDetails slot={slot} onStatusChange={onStatusChange} />
+        <DialogContent className="sm:max-w-lg rounded-2xl border-none shadow-2xl p-0 overflow-hidden">
+          <div className="h-1.5 w-full" style={{ backgroundColor: bg }} />
+          <div className="p-6">
+            <DialogHeader className="mb-4">
+              <DialogTitle className="text-xl font-bold">
+                Appointment Overview
+              </DialogTitle>
+            </DialogHeader>
+            <AppointmentDetails slot={slot} onStatusChange={onStatusChange} />
+          </div>
         </DialogContent>
       </Dialog>
     </>

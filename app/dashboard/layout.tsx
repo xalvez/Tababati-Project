@@ -24,23 +24,24 @@ export default function OnboardingLayout({
 
   if (!authorized) return null;
 
-  return (
-    <div className="min-h-screen bg-slate-50" dir="rtl">
-      {/* 1. الـ Sidebar ثابت ويأخذ كامل الطول من اليمين */}
-      <Sidebar isApproved={true} />
+return (
+  <div className="min-h-screen bg-[var(--background)]" dir="rtl">
+    {/* 1. Sidebar */}
+    <Sidebar isApproved={true} />
 
-      {/* 2. الحاوية الرئيسية للمحتوى والـ Navbar */}
-      <div className="flex flex-col min-h-screen transition-all duration-300 lg:mr-48">
-        {/* 3. الـ Navbar - سيبدأ الآن من بعد الـ Sidebar بسبب lg:mr-48 في الأب */}
-        <Navbar isApproved={true} />
+    {/* 2. Main Container - Updated mr to [100px] to match Sidebar */}
+    <div className="flex flex-col min-h-screen transition-all duration-300 lg:mr-[100px]">
+      
+      {/* 3. Navbar */}
+      <Navbar isApproved={true} />
 
-        {/* 4. المحتوى الرئيسي */}
-<main className="flex-1 p-4 md:p-8 pt-24">
-  <div className="max-w-full mx-auto">
-    {children}
-  </div>
-</main>
-      </div>
+      {/* 4. Main Content - Will now naturally fill the remaining width */}
+      <main className="flex-1 p-4 md:p-8 pt-24">
+        <div className="max-w-full mx-auto">
+          {children}
+        </div>
+      </main>
     </div>
-  );
+  </div>
+);
 }
