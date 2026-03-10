@@ -2,6 +2,9 @@ export type SlotStatus = "empty" | "reserved" | "completed" | "didNotCome" | "fr
 
 export type PlaceType = "hospital" | "clinic" | "center"
 
+// Example of your updated type definition
+ 
+
 export type CalendarSlot = {
   id: string
   day: string

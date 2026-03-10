@@ -79,11 +79,11 @@ export default function BigCalendar() {
     );
   };
 
-  const onStatusChange = (id: string, status: SlotStatus) => {
-    setSlots((prev) =>
-      prev.map((slot) => (slot.id === id ? { ...slot, status } : slot)),
-    );
-  };
+const onStatusChange = (id: string, status: SlotStatus) => {
+  setSlots((prev) =>
+    prev.map((slot) => (slot.id === id ? { ...slot, status } : slot)),
+  );
+};
 
   const onFreeze = (id: string) => {
     setSlots((prev) =>
@@ -267,9 +267,7 @@ export default function BigCalendar() {
 
   return (
     <div className="w-full min-h-screen bg-white rounded-xl shadow-md flex flex-col mt-10">
-      <div>
-        <DialogDemo />
-      </div>
+
 
       {/* holyday/filter hospital/clinic/center */}
       <div className="m-4 flex flex-col md:flex-row items-center justify-between gap-4">

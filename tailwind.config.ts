@@ -1,5 +1,7 @@
 import type { Config } from 'tailwindcss';
 
+
+
 const config: Config = {
   darkMode: ['class'],
   content: [
@@ -80,6 +82,7 @@ const config: Config = {
         'accordion-up': 'accordion-up 0.2s ease-out',
         shake: 'shake 0.2s ease-in-out 0s 2',
       },
+      
     },
   },
   plugins: [require('tailwindcss-animate')],
