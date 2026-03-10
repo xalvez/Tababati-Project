@@ -79,19 +79,21 @@ export default function BigCalendar() {
     );
   };
 
-const onStatusChange = (id: string, status: SlotStatus) => {
-  setSlots((prev) =>
-    prev.map((slot) => (slot.id === id ? { ...slot, status } : slot)),
-  );
-};
-
-  const onFreeze = (id: string) => {
+  const onStatusChange = (id: string, status: SlotStatus) => {
     setSlots((prev) =>
-      prev.map((slot) =>
-        slot.id === id ? { ...slot, status: "freeze" } : slot,
-      ),
+      prev.map((slot) => (slot.id === id ? { ...slot, status } : slot)),
     );
   };
+
+ 
+// Ensure this function is correctly passed down to children
+const onFreeze = (id: string) => {
+  setSlots((prev) =>
+    prev.map((slot) =>
+      slot.id === id ? { ...slot, status: "freeze" } : slot,
+    ),
+  );
+};
 
   const handleBadgeChange = (status: SlotStatus | SlotStatus[] | "All") => {
     if (status === "All") {

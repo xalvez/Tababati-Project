@@ -18,26 +18,30 @@ type Props = {
   slot: CalendarSlot;
   onAddAppointment: (id: string, name: string, phone: string, place: PlaceType) => void;
   onFreeze: (id: string) => void;
-  onUnfreeze: (id: string) => void; // Keep this for the Popover trigger
+  closePopover: () => void; 
 };
 
-export default function SlotMenu({ slot, onAddAppointment, onFreeze, onUnfreeze }: Props) {
+export default function SlotMenu({ slot, onAddAppointment, onFreeze, closePopover }: Props) {
   const [openDialog, setOpenDialog] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [place, setPlace] = useState<PlaceType | "">("");
 
-  // REMOVED: const [isFrozen, setIsFrozen] = useState(false); 
-  // We use the status from the parent instead:
-  const isFrozen = slot.status === "freeze";
+  const handleAddAppointment = () => {
+    setOpenDialog(true);
+    closePopover(); // Closes the menu popover so the dialog can take center stage
+  };
 
-  // If frozen, the parent AppointmentSlot handles the locker UI. 
-  // This menu is only shown if the slot is NOT frozen or inside a specific context.
-  
+  const handleFreeze = () => {
+    onFreeze(slot.id);
+    closePopover();
+  };
+
   return (
     <div className="flex flex-col gap-2 p-2">
+      {/* Trigger for the Dialog Popup */}
       <Button
-        onClick={() => setOpenDialog(true)}
+        onClick={handleAddAppointment}
         className="w-full gap-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-sm"
       >
         <Plus className="w-4 h-4" /> Add Appointment
@@ -45,12 +49,13 @@ export default function SlotMenu({ slot, onAddAppointment, onFreeze, onUnfreeze 
 
       <Button
         variant="outline"
-        onClick={() => onFreeze(slot.id)}
+        onClick={handleFreeze}
         className="w-full gap-2 border-slate-200 hover:bg-slate-50 text-slate-600 rounded-xl"
       >
         <Snowflake className="w-4 h-4 text-slate-400" /> Freeze Slot
       </Button>
 
+      {/* The Dialog Popup */}
       <Dialog open={openDialog} onOpenChange={setOpenDialog}>
         <DialogContent className="sm:max-w-md border-none shadow-2xl rounded-2xl p-0 overflow-hidden">
           <div className="h-1.5 bg-indigo-600 w-full" />
@@ -80,7 +85,7 @@ export default function SlotMenu({ slot, onAddAppointment, onFreeze, onUnfreeze 
                 className="w-full py-6 bg-indigo-600 rounded-xl"
                 onClick={() => {
                   onAddAppointment(slot.id, name, phone, place as PlaceType);
-                  setOpenDialog(false);
+                  setOpenDialog(false); // Closes the dialog after confirmation
                 }}
               >
                 Confirm
