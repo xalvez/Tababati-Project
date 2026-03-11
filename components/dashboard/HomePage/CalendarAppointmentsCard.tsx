@@ -81,7 +81,7 @@ export const CalendarAppointmentsCard = () => {
         <h3 className="text-[14px] font-black text-[#14818E] mb-3">
           حالات الانتظار
         </h3>
-        <div className="h-[150px] overflow-y-auto space-y-2">
+        <div className="h-[30px] overflow-y-auto space-y-2">
           {isLoading ? (
             <div className="flex justify-center items-center h-full">
               <Loader2 className="animate-spin text-[#14818E]" />
